@@ -49,7 +49,7 @@
       <p class="backlink"><a href="../index.html">← Genadiy Vasserman</a>&nbsp;·&nbsp;<a href="../blog.html">Blog</a></p>
       <header class="post-head">
         <h1>Automatic Labels Need an Abstain Button</h1>
-        <time datetime="2026-09-28">September 28, 2026</time>
+        <time datetime="2026-09-28">September 28, 2026</time> · updated <time datetime="2026-10-12">October 12, 2026</time>
       </header>
 
       <div class="post-body">
@@ -261,6 +261,94 @@
           still need review or a stronger domain classifier.
         </p>
 
+        <h2>Update: what is a model trained on these labels worth?</h2>
+        <p>
+          Every precision number above is a lower bound, because an unmatched box
+          is either a mistake or a real object VisDrone never labeled, and four
+          verifiers could not tell those apart. A model trained on the labels does
+          not need to. A real-but-unlabeled object helps it; a false box hurts it.
+          So the most direct test of an auto-labeler is to train on its output.
+        </p>
+        <p>
+          I froze the protocol before producing a single label: 200 VisDrone
+          training images, with every sequence that also appears in validation
+          excluded. Lynceus labeled them. The same small detector (YOLO11n) was
+          then trained once on each label set and once on the human labels for
+          the same images, and every model was scored on all 548 validation images
+          against human labels. Two seeds each, so a difference smaller than the
+          seed spread counts as no difference.
+        </p>
+        <table class="comparison">
+          <thead><tr><th>Training labels</th><th>mAP50</th><th>Share of human</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Human</strong></td><td>0.470</td><td>100%</td></tr>
+            <tr><td><strong>Auto, verified, <code>vehicle</code> resolved by retrieval</strong></td><td>0.428</td><td class="good">91%</td></tr>
+            <tr><td>Auto, verified, <code>vehicle</code> resolved by SAM 3's label</td><td>0.422</td><td class="good">90%</td></tr>
+            <tr><td>Auto, verified at a stricter threshold</td><td>0.412</td><td>88%</td></tr>
+            <tr><td>Auto, verified, every <code>vehicle</code> called “car”</td><td>0.409</td><td>87%</td></tr>
+            <tr><td>Auto, no verification</td><td>0.393</td><td>84%</td></tr>
+            <tr><td>Auto, verified, <code>vehicle</code> boxes dropped</td><td>0.206</td><td>44%</td></tr>
+          </tbody>
+        </table>
+        <p>
+          The best automatic labels reach <strong>91% of the human-label
+          model</strong>, in line with the 90–95% the auto-labeling vendors report
+          on simpler data. Three details matter more than the headline:
+        </p>
+        <p>
+          <strong>Verification pays for itself downstream.</strong> Keeping only
+          SAM 3-confirmed boxes moves the trained model from 84% to 90% of human,
+          about fifteen times the seed spread. The earlier precision gain was a
+          bound; this one is not.
+        </p>
+        <p>
+          <strong>Stricter is not better.</strong> Raising the verifier threshold
+          from 0.392 to 0.461 improves the label-precision bound and makes the
+          trained model worse. Discarding borderline boxes also discards real
+          objects the model needed to see. A threshold should be chosen by what
+          it does to the consumer, not by how clean the label file looks.
+        </p>
+        <p>
+          <strong>The abstain button needs a destination.</strong> This is the
+          uncomfortable result for a post with this title. Conservative naming
+          emits <code>vehicle</code> for most cars it cannot pin down. If those
+          boxes are simply removed from the training set, the student never learns
+          cars and falls to 44% of human. Abstention is cheap in a report and
+          ruinous in a training set. An uncertain label must be <em>resolved</em>,
+          reviewed or masked—never silently turned into background.
+        </p>
+        <p>
+          How it is resolved matters too. Calling every <code>vehicle</code> a car
+          helps cars and wrecks trucks and buses. Using SAM 3's own label keeps
+          that distinction. Best of all was retrieval: compare the crop with a bank
+          of human-labeled crops from other training sequences and take the class
+          of its nearest neighbors. Against the exact class it looks reckless,
+          wrong half the time because it never abstains. But most of those
+          “errors” are car versus van, which the downstream schema merges anyway.
+          In the classes the consumer actually receives, it resolves 55% of the
+          ambiguous boxes correctly versus SAM 3's 36%. A naming metric and a
+          consumer metric can disagree, and only the second one trains a model.
+        </p>
+        <div class="callout">
+          <strong>Also from this round.</strong><br />
+          The full pipeline now runs a ten-image panel in 425 s, versus 579 s
+          for the verification stage alone before. The verifier encodes each tile
+          once instead of once per class, and models load once per batch. The
+          output is identical.<br />
+          A new <code>lynceus review</code> command ranks boxes for a human. It
+          surfaces 2.2–2.5× more fixable boxes (real objects with wrong geometry)
+          per review budget than sorting by detector score.<br />
+          Using the verifier's box shape as boundary evidence did not beat the
+          detector's own score, so it ships off by default.
+        </div>
+        <p>
+          The limits are the same as before. This is 200 images, one architecture
+          and two seeds on aerial data. The student is scored against VisDrone's
+          three-class convention, which ignores bicycles and motorbikes, so it
+          measures usefulness to that consumer rather than truth. It shows a
+          direction, not a qualification.
+        </p>
+
         <h2>What did not become true</h2>
         <p>
           Model agreement did not prove correctness. SAM 3, Grounding DINO and a
@@ -272,8 +360,10 @@
           No search schedule can certify that an arbitrary image has no missed
           object. VisDrone annotates road users, not every tree, building or piece
           of street furniture, so unmatched predictions are not known negatives.
-          Precision is a lower bound of unknown tightness. An exhaustive,
-          independently annotated panel is still required for qualification.
+          Precision is a lower bound of unknown tightness. Training a model on
+          the labels prices them for one consumer, but it does not certify them.
+          An exhaustive, independently annotated panel is still required for
+          qualification.
         </p>
         <div class="thesis">
           <strong>The result is a workflow, not an oracle.</strong> Lynceus can
