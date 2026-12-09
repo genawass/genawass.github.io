@@ -1,0 +1,13 @@
+/* Keep Plotly tooltips readable even when their trace uses a pale color. */
+.plotly .hoverlayer .hovertext text {
+  fill: #111827 !important;
+  fill-opacity: 1 !important;
+}
+
+.plotly .hoverlayer .hovertext > path,
+.plotly .hoverlayer .hovertext > rect {
+  fill: #fff !important;
+  fill-opacity: 1 !important;
+  stroke: #64748b !important;
+  stroke-opacity: 1 !important;
+}
