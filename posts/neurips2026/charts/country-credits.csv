@@ -1,0 +1,78 @@
+country_code,location,fractional_paper_credits,papers_with_affiliation
+US,United States,1957.5276,3266
+CN,China,1642.7737,2787
+KR,South Korea,394.2159,564
+GB,United Kingdom,327.3079,749
+HK,Hong Kong,249.7602,731
+DE,Germany,245.9838,523
+SG,Singapore,200.8978,539
+CA,Canada,146.7636,376
+AU,Australia,142.7711,343
+CH,Switzerland,132.5959,296
+JP,Japan,98.6517,206
+FR,France,97.3583,236
+IL,Israel,89.7603,155
+IT,Italy,63.5152,133
+NL,The Netherlands,61.7141,133
+AE,United Arab Emirates,48.6347,151
+IN,India,47.876,99
+DK,Denmark,30.6234,81
+SE,Sweden,28.4588,65
+BE,Belgium,24.1469,41
+AT,Austria,21.0454,51
+VN,Vietnam,20.9949,48
+FI,Finland,20.6747,47
+MO,Macao,20.162,56
+TW,Taiwan,18.7669,41
+ES,Spain,18.1026,45
+PL,Poland,16.5405,38
+NO,Norway,14.0597,29
+RU,Russia,11.9427,32
+SA,Saudi Arabia,11.3119,33
+BR,Brazil,7.6653,21
+GR,Greece,7.1989,22
+TR,Türkiye,6.2171,15
+NZ,New Zealand,4.0431,10
+IR,Iran,3.9502,7
+LU,Luxembourg,3.7083,8
+IE,Ireland,3.6013,14
+PT,Portugal,3.4263,13
+SI,Slovenia,3.4035,7
+CZ,Czechia,2.7579,10
+MY,Malaysia,2.6832,14
+BD,Bangladesh,1.9821,5
+RO,Romania,1.7436,4
+TH,Thailand,1.5863,4
+HU,Hungary,1.503,3
+CL,Chile,1.4167,3
+AR,Argentina,1.3529,2
+AM,Armenia,1.1833,3
+QA,Qatar,1.1667,4
+EE,Estonia,1.0922,4
+LK,Sri Lanka,1.0401,3
+IS,Iceland,1.0059,2
+CO,Colombia,1.0,1
+TZ,Tanzania,1.0,1
+SK,Slovakia,0.9105,5
+ZA,South Africa,0.8988,6
+AZ,Azerbaijan,0.603,2
+CY,Cyprus,0.6,1
+PK,Pakistan,0.5333,2
+LB,Lebanon,0.4625,4
+UG,Uganda,0.3636,1
+UA,Ukraine,0.3333,1
+TJ,Tajikistan,0.3125,2
+LI,Liechtenstein,0.2222,1
+EG,Egypt,0.2,1
+ID,Indonesia,0.1769,3
+PH,Philippines,0.1667,1
+LV,Latvia,0.125,1
+GH,Ghana,0.0922,2
+NG,Nigeria,0.0475,1
+SJ,Svalbard and Jan Mayen,0.0323,1
+TN,Tunisia,0.0315,2
+FO,Faroe Islands,0.0059,1
+ET,Ethiopia,0.0059,1
+KE,Kenya,0.003,1
+NP,Nepal,0.003,1
+LT,Lithuania,0.003,1
