@@ -5,13 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The Map of NeurIPS 2026 — Genadiy Vasserman</title>
     <meta name="description" content="An interactive tour of 9,108 NeurIPS 2026 papers, where the research was done, and how topics vary by location." />
-    <link rel="canonical" href="https://genawass.github.io/posts/neurips2026.html" />
-    <meta property="og:url" content="https://genawass.github.io/posts/neurips2026.html" />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="The Map of NeurIPS 2026" />
     <meta property="og:description" content="One dot per paper, with interactive charts for research geography, local topic mixes, and trends." />
     <meta property="og:site_name" content="Genadiy Vasserman" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:url" content="https://genawass.github.io/posts/neurips2026.html" />
+    <meta property="og:image" content="https://genawass.github.io/posts/neurips2026/share.png?v=editorial-20261209" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="NeurIPS 2026 paper map with dots colored by topic cluster" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://genawass.github.io/posts/neurips2026.html" />
     <link rel="stylesheet" href="../styles.css" />
     <style>
       .neurips-atlas {
@@ -57,47 +61,55 @@
         <time datetime="2026-12-09">December 9, 2026</time>
       </header>
       <div class="post-body">
-        <p class="lede">There are 9,108 distinct papers in the NeurIPS 2026 program snapshot I mapped. The
-          same program contains visual reasoning, optimal transport, robotic control, and time-series forecasting.
-          Putting every paper on one map makes it possible to see where those areas meet and where they pull apart.</p>
+        <p class="lede">Solo papers nearly tripled as a share of the NeurIPS Main Track in 2026, while
+          one benchmark listed 337 authors. The <a href="#paper-map">interactive map</a> puts both extremes
+          in context, one dot for each of the 9,108 papers in the program snapshot.</p>
 
         <nav class="atlas-jumps" aria-label="Explore the NeurIPS program">
-          <a href="#where">Where was the research done?</a>
-          <a href="#country-topics">Do different places work on different things?</a>
-          <a href="#authorship">Who wrote the papers?</a>
+          <a href="#paper-map">Paper map</a>
+          <a href="#where">Research geography</a>
+          <a href="#country-topics">Topics by location</a>
+          <a href="#tracks">Tracks</a>
+          <a href="#clusters">Topic clusters</a>
+          <a href="#ideas">Ideas in papers</a>
+          <a href="#trends">Trends over time</a>
+          <a href="#connections">Concept network</a>
+          <a href="#repositories">Repository links</a>
+          <a href="#naming">Title patterns</a>
+          <a href="#authorship">Authorship</a>
           <a href="#reviewing">What happened in peer review?</a>
         </nav>
 
-        <h2>One dot per paper</h2>
+        <h2 id="paper-map">One dot per paper</h2>
         <p>I embedded each paper’s title and abstract, grouped the embeddings into 24 clusters, and projected
           them onto two dimensions. Hover over a dot to find its title and authors, use the legend to narrow the
-          view, or switch from topic to track. <a href="https://neurips.cc/virtual/2026/papers.html">Official NeurIPS program</a></p>
+          view, or switch from topic to track (<a href="https://neurips.cc/virtual/2026/papers.html">official NeurIPS program</a>).</p>
         <figure style="--chart-height: 755px; --mobile-chart-height: 690px">
-          <iframe src="neurips2026/charts/01_map.html" title="Interactive map of all 9,108 NeurIPS program papers"></iframe>
+          <iframe src="neurips2026/charts/01_map.html?v=editorial-20261209" title="Interactive map of all 9,108 NeurIPS program papers"></iframe>
           <figcaption>Each point is one paper. Toggle the colors between 24 clusters and six program categories.
-            <a href="neurips2026/charts/01_map.html">Open map in its own tab</a>.</figcaption>
+            <a href="neurips2026/charts/01_map.html?v=editorial-20261209">Open map in its own tab</a> ·
+            <a href="neurips2026/charts/map-papers.csv?v=editorial-20261209" download>Download map papers CSV</a>.</figcaption>
         </figure>
 
         <h2 id="where">Where was the research done?</h2>
-        <p>The two largest totals among the matched affiliations are the United States and China. The map
-          allocates one unit of credit per paper. Each coauthor gets an equal share, split across their
-          affiliation locations and any unresolved portion. A collaboration can therefore count toward more
-          than one place without adding a whole paper to each.</p>
+        <p>Among matched non-company affiliations, the <strong>United States narrowly leads China,
+          1,958 to 1,893 fractional paper credits</strong>. China’s total includes Hong Kong.
+          The map located 68.9% of all credit across 76 reporting locations. The remaining
+          31.1% includes all company affiliations, which could change that ranking.
+          Direct, unambiguous matches to companies account for 7.1% of all credit, a lower-bound estimate.</p>
         <figure style="--chart-height: 800px; --mobile-chart-height: 720px">
-          <iframe loading="lazy" src="neurips2026/charts/08_countries.html?v=89e7940"
+          <iframe loading="lazy" src="neurips2026/charts/08_countries.html?v=editorial-20261209"
                   title="World map and ranked bars of NeurIPS papers by registered affiliation location"></iframe>
           <figcaption>The map uses a logarithmic color scale so smaller totals stay visible. The bars show the
             ten largest matched locations on a linear scale.
-            <a href="neurips2026/charts/08_countries.html?v=89e7940">Open the geography chart</a> ·
-            <a href="neurips2026/charts/country-credits.csv?v=89e7940" download>Download country totals</a>.</figcaption>
+            <a href="neurips2026/charts/08_countries.html?v=editorial-20261209">Open the geography chart</a> ·
+            <a href="neurips2026/charts/country-credits.csv?v=editorial-20261209" download>Download country totals CSV</a>.</figcaption>
         </figure>
-        <p>Location could be assigned to <strong>68.9% of fractional paper credit</strong>, across
-          <strong>76 reporting locations</strong>. Company affiliations stay geographically unassigned
-          because a registered office may differ from the team’s research location.
-          The China total includes Hong Kong. The chart describes registered affiliation locations.
-          The conference venue and authors’ nationalities
-          are separate from this measure.
-          <a href="https://zenodo.org/records/24378467">Research Organization Registry, November 2026 snapshot</a></p>
+        <p>Each paper contributes one unit of credit. Authors share it equally, and each author’s share is
+          split across their matched locations and any unresolved portion. Company affiliations stay
+          geographically unassigned because a registered office may differ from where a team did the
+          work. The estimate counts credit from affiliation fields that match a company directly
+          (<a href="https://zenodo.org/records/24378467">Research Organization Registry, November 2026 snapshot</a>).</p>
 
         <h2 id="country-topics">Do different places work on different things?</h2>
         <p>Computer Vision accounts for <strong>26.4% of China’s matched paper credit</strong>, compared with
@@ -106,89 +118,98 @@
           share of Canada’s matched credit than of the United States’ (19.5% versus 14.0%), while the United
           States has nearly ten times the volume.</p>
         <figure style="--chart-height: 625px; --mobile-chart-height: 650px">
-          <iframe loading="lazy" src="neurips2026/charts/09_country_topics.html?v=89e7940"
+          <iframe loading="lazy" src="neurips2026/charts/09_country_topics.html?v=editorial-20261209"
                   title="Heatmap comparing research topics across the 12 largest matched affiliation locations"></iframe>
           <figcaption>Toggle between local research share and fractional paper credits. Each row’s shares
             add to 100%, including other topics and papers with no program topic.
-            <a href="neurips2026/charts/09_country_topics.html?v=89e7940">Open the country-by-topic chart</a>.</figcaption>
+            <a href="neurips2026/charts/09_country_topics.html?v=editorial-20261209">Open the country-by-topic chart</a> ·
+            <a href="neurips2026/charts/country-topics.csv?v=editorial-20261209" download>Download country topics CSV</a>.</figcaption>
         </figure>
-        <p>The columns use the program’s official topic categories. The chart describes the matched
-          portion of NeurIPS 2026 affiliations. Coverage can differ by location and topic.</p>
+        <p>The columns use the program’s official topic categories. “Deep Learning” is one of those labels.
+          Papers in other categories can also use deep learning methods. The comparison covers matched
+          non-company affiliations, and coverage can differ by location and topic.</p>
 
-        <h2>How the tracks sit on the map</h2>
+        <h2 id="tracks">How the tracks sit on the map</h2>
         <p>The snapshot includes 7,892 Main Track papers, 970 from Evaluations &amp; Datasets, and 137
           position papers. Journal, reproducibility challenge, and other scheduled contributions account for the
-          remaining 109. The Main Track chairs report 7,899 acceptances, so the map uses the program snapshot’s
-          denominator throughout. <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">Main Track chair report</a></p>
+          remaining 109. The chairs report 7,899 Main Track acceptances. Program figures in this atlas
+          use the 7,892 Main Track papers in the snapshot (<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">Main Track chair report</a>).</p>
         <p>Evaluations &amp; Datasets accounts for about 11% of the whole map, but 43% of one agent-focused
           cluster and 35% of the evaluation and clinical cluster. That latter cluster also contains 50 of the
           137 position papers. Switch to the track view and look for those concentrations.</p>
 
-        <h2>What the conference is about</h2>
+        <h2 id="clusters">What the conference is about</h2>
         <p>The three largest clusters are multimodal and visual work (591 papers), language and diffusion
           (584), and reinforcement learning and policy (577). They each account for a little over 6% of the
           map. The smaller neighborhoods include bandits and regret, time-series forecasting, and neural
           methods for physics.</p>
         <figure style="--chart-height: 870px">
-          <iframe loading="lazy" src="neurips2026/charts/02_topics.html" title="Paper counts in 24 NeurIPS topic clusters"></iframe>
+          <iframe loading="lazy" src="neurips2026/charts/02_topics.html?v=editorial-20261209" title="Paper counts in 24 NeurIPS topic clusters"></iframe>
           <figcaption>Twenty-four clusters sorted by paper count.
-            <a href="neurips2026/charts/02_topics.html">Open topic chart</a>.</figcaption>
+            <a href="neurips2026/charts/02_topics.html?v=editorial-20261209">Open topic chart</a> ·
+            <a href="neurips2026/charts/topic-clusters.csv?v=editorial-20261209" download>Download topic clusters CSV</a>.</figcaption>
         </figure>
 
-        <h2>The ideas showing up in titles and abstracts</h2>
+        <h2 id="ideas">The ideas showing up in titles and abstracts</h2>
         <p>Large language models appear in 2,333 papers (25.6%), and reasoning appears in 1,499 (16.5%).
           Diffusion reaches 1,016 (11.2%), just ahead of reinforcement learning at 930 (10.2%). The counts overlap.
           A paper about a reasoning model trained with reinforcement learning can contribute to three bars.</p>
         <figure style="--chart-height: 640px">
-          <iframe loading="lazy" src="neurips2026/charts/03_ideas.html" title="Share of NeurIPS 2026 papers mentioning selected research ideas"></iframe>
+          <iframe loading="lazy" src="neurips2026/charts/03_ideas.html?v=editorial-20261209" title="Share of NeurIPS 2026 papers mentioning selected research ideas"></iframe>
           <figcaption>Document frequency over titles and abstracts for 16 selected terms.
-            <a href="neurips2026/charts/03_ideas.html">Open idea chart</a>.</figcaption>
+            <a href="neurips2026/charts/03_ideas.html?v=editorial-20261209">Open idea chart</a> ·
+            <a href="neurips2026/charts/idea-mentions.csv?v=editorial-20261209" download>Download idea mentions CSV</a>.</figcaption>
         </figure>
 
-        <h2>What grew and what held steady</h2>
+        <h2 id="trends">What grew and what held steady</h2>
         <p>Across Main Track program records with abstracts, explicit LLM mentions went from 16.6% in 2024
-          to about 24.1% in both 2025 and 2026. Reasoning kept climbing, from 5.4% to 14.4% to 15.3%.
+          to about 24.1% in both 2025 and 2026. The 25.6% above includes all tracks in the 2026 snapshot.
+          Reasoning kept climbing, from 5.4% to 14.4% to 15.3%.
           Agent-related wording grew from 0.7% to 1.5% to 5.0%. Diffusion held around 12–13% over the
-          same period even as the program grew. <a href="https://neurips.cc/virtual/2024/papers.html">2024 program</a> ·
-          <a href="https://neurips.cc/virtual/2025/papers.html">2025 program</a></p>
+          same period even as the program grew (<a href="https://neurips.cc/virtual/2024/papers.html">2024 program</a> and
+          <a href="https://neurips.cc/virtual/2025/papers.html">2025 program</a>).</p>
         <figure style="--chart-height: 570px">
-          <iframe loading="lazy" src="neurips2026/charts/04_trends.html" title="Main Track term-mention trends across NeurIPS 2024, 2025, and 2026"></iframe>
+          <iframe loading="lazy" src="neurips2026/charts/04_trends.html?v=editorial-20261209" title="Main Track term-mention trends across NeurIPS 2024, 2025, and 2026"></iframe>
           <figcaption>Shares use the 4,035, 5,364, and 7,892 Main Track program papers with abstracts in
             each snapshot. Click a legend label to hide or show a term.
-            <a href="neurips2026/charts/04_trends.html">Open trend chart</a>.</figcaption>
+            <a href="neurips2026/charts/04_trends.html?v=editorial-20261209">Open trend chart</a> ·
+            <a href="neurips2026/charts/idea-trends.csv?v=editorial-20261209" download>Download idea trends CSV</a>.</figcaption>
         </figure>
 
-        <h2>How topics connect</h2>
-        <p>Title words reveal a finer structure. Vision and language occur together in 194 titles, flow and
-          matching in 136, and time and series in 127. Around those pairs are different neighbors. Visual
-          reasoning and action connect to the vision-language vocabulary, while forecasting connects to time
-          series. That contrast is easier to see in the network than in the cluster totals.</p>
+        <h2 id="connections">How topics connect</h2>
+        <p>Grouping phrases such as “flow matching,” “time series,” and “vision-language model” lets
+          us see what researchers pair them with. Vision-language models appear alongside “action” in
+          52 titles, while time series appears alongside “forecasting” in 47 and “detection” in 15.
+          Flow matching appears alongside “generation” in 17.</p>
         <figure style="--chart-height: 660px">
-          <iframe loading="lazy" src="neurips2026/charts/05_network.html" title="NeurIPS title-term co-occurrence network"></iframe>
-          <figcaption>Up to 150 frequent title-word pairs, with small disconnected components dropped.
-            Node size reflects the number of papers using the term.
-            <a href="neurips2026/charts/05_network.html">Open concept network</a>.</figcaption>
+          <iframe loading="lazy" src="neurips2026/charts/05_network.html?v=editorial-20261209" title="NeurIPS title-term co-occurrence network"></iframe>
+          <figcaption>The network starts with the 150 most frequent title-concept pairs and drops disconnected
+            groups of fewer than three concepts. Node size reflects the number of titles using each concept.
+            <a href="neurips2026/charts/05_network.html?v=editorial-20261209">Open concept network</a> ·
+            <a href="neurips2026/charts/concept-links.csv?v=editorial-20261209" download>Download concept links CSV</a>.</figcaption>
         </figure>
 
-        <h2>Which papers list a repository</h2>
+        <h2 id="repositories">Which papers list a repository</h2>
         <p>The program lists a GitHub, GitLab, or Codeberg repository-style URL for 1,674 papers, or
           18.4% of the snapshot. Time-series forecasting reaches 30.7%, while splatting and reconstruction
           comes in at 8.5%. This measures what appears in the program’s resource field. Code mentioned only
           in a paper or published later falls outside that count.</p>
         <figure style="--chart-height: 850px">
-          <iframe loading="lazy" src="neurips2026/charts/06_repositories.html" title="Share of each NeurIPS topic cluster with a program-listed repository"></iframe>
+          <iframe loading="lazy" src="neurips2026/charts/06_repositories.html?v=editorial-20261209" title="Share of each NeurIPS topic cluster with a program-listed repository"></iframe>
           <figcaption>The dashed line marks the program-wide rate.
-            <a href="neurips2026/charts/06_repositories.html">Open repository chart</a>.</figcaption>
+            <a href="neurips2026/charts/06_repositories.html?v=editorial-20261209">Open repository chart</a> ·
+            <a href="neurips2026/charts/repository-links.csv?v=editorial-20261209" download>Download repository links CSV</a>.</figcaption>
         </figure>
 
-        <h2>How the field names its work</h2>
+        <h2 id="naming">How the field names its work</h2>
         <p>The colon remains popular. It appears in 5,281 titles, or 58.0%, compared with 141 titles that end
           in a question mark. Nine still contain “all you need.” The opening words and acronyms give another
           view of the vocabulary researchers use to position their work.</p>
         <figure style="--chart-height: 735px">
-          <iframe loading="lazy" src="neurips2026/charts/07_naming.html?v=all-labels" title="Title patterns, lengths, opening words, and acronyms at NeurIPS 2026"></iframe>
+          <iframe loading="lazy" src="neurips2026/charts/07_naming.html?v=editorial-20261209" title="Title patterns, lengths, opening words, and acronyms at NeurIPS 2026"></iframe>
           <figcaption>Title patterns, length, selected opening words, and recurring acronyms.
-            <a href="neurips2026/charts/07_naming.html?v=all-labels">Open naming chart</a>.</figcaption>
+            <a href="neurips2026/charts/07_naming.html?v=editorial-20261209">Open naming chart</a> ·
+            <a href="neurips2026/charts/title-patterns.csv?v=editorial-20261209" download>Download title patterns CSV</a>.</figcaption>
         </figure>
 
         <h2 id="authorship">Who wrote the papers?</h2>
@@ -201,16 +222,18 @@
           topic buckets, including papers without a topic label. If each topic had kept its 2025 solo
           rate, the 2026 mix would yield about 80 solo papers. Deep Learning alone went from eight
           to 54.</p>
-        <p>The program chairs separately observed a shift toward one- and two-author submissions. These
-          figures describe team size, and the data leave the reason for the shift open.
-          <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">Main Track chair report</a></p>
+        <p>The chairs reported more one- and two-author submissions and slightly higher acceptance rates
+          for both groups. They also reported that eight first authors each submitted more than 20 papers,
+          up from zero in 2025. The report leaves open how much each change contributed to the rise in
+          solo papers (<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">Main Track chair report</a>).</p>
 
         <figure style="--chart-height: 675px">
-          <iframe loading="lazy" src="neurips2026/charts/10_authorship.html"
+          <iframe loading="lazy" src="neurips2026/charts/10_authorship.html?v=editorial-20261209"
                   title="Solo Main Track papers and the largest datasets and evaluation teams, 2024 to 2026"></iframe>
           <figcaption>Top chart shows the share of Main Track papers with one author. Bottom chart shows
             the largest byline in the datasets and evaluation track each year.
-            <a href="neurips2026/charts/10_authorship.html">Open the authorship charts</a>.</figcaption>
+            <a href="neurips2026/charts/10_authorship.html?v=editorial-20261209">Open the authorship charts</a> ·
+            <a href="neurips2026/charts/authorship-counts.csv?v=editorial-20261209" download>Download authorship counts CSV</a>.</figcaption>
         </figure>
 
         <h3>The biggest teams built benchmarks</h3>
@@ -218,27 +241,36 @@
           <em>Global PIQA</em> lists <strong>337 authors</strong>, <em>Agents’ Last Exam</em> lists
           <strong>262</strong>, and <em>Harbor Adapters and Harbor-Index</em> lists <strong>121</strong>.
           Together, those three papers account for 720 of the track’s 8,287 byline positions, or 8.7%.
-          The largest bylines in the earlier datasets tracks were 76 in 2024 and 95 in 2025.
+          The largest bylines in the earlier datasets tracks were 76 in 2024 and 95 in 2025 (
           <a href="https://neurips.cc/virtual/2026/poster/139393">Global PIQA</a> ·
           <a href="https://neurips.cc/virtual/2026/poster/139517">Agents’ Last Exam</a> ·
-          <a href="https://neurips.cc/virtual/2026/poster/138914">Harbor Adapters and Harbor-Index</a></p>
+          <a href="https://neurips.cc/virtual/2026/poster/138914">Harbor Adapters and Harbor-Index</a>).</p>
         <p>Teams of at least 20 appeared on 42 of 970 Evaluations &amp; Datasets papers (4.33%)
           and 17 of 7,892 Main Track papers (0.22%). An author who appears on several papers contributes
           one byline position to each.</p>
 
-        <h2 id="reviewing">An AI-related outlier in peer review</h2>
-        <p>The Main Track chairs reported that unauthorized AI use by reviewers and area chairs was
-          linked to <strong>550 desk rejections</strong> under the handbook rules. They said 185 of those
-          submissions would otherwise have been accepted. That count comes from enforcement of the
-          reviewing rules. The accepted-paper records used in this atlas do not report how often authors
-          used AI in their own work.
-          <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">Main Track chair report</a> ·
-          <a href="https://neurips.cc/Conferences/2026/ai-reviewing-experiment">Reviewing experiment and rules</a></p>
+        <h2 id="reviewing">What happened in peer review?</h2>
+        <p>The Main Track chairs reported 30,709 valid submissions and 7,899 acceptances (25.7%).
+          LLM use in reviewing was prohibited outside the authorized opt-in experiment. The chairs
+          embedded a three-phrase watermark in submission PDFs and identified <strong>197 reviewers and
+          35 area chairs</strong> whose reviews or meta-reviews reproduced all three phrases. Under the handbook policy,
+          reviewers’ and area chairs’ own submissions could face desk rejection. The chairs reported
+          <strong>550 desk rejections</strong> associated with the violations, including 185 papers that
+          would otherwise have been accepted.</p>
+        <p>Separately, the chairs rejected papers with two or more confirmed hallucinated citations.
+          They processed 463 appeals and granted about 25. These figures come from the chairs’
+          account of peer review (<a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">Main Track chair report</a>,
+          <a href="https://neurips.cc/Conferences/2026/MainTrackHandbook">Main Track handbook</a>, and
+          <a href="https://neurips.cc/Conferences/2026/ai-reviewing-experiment">reviewing experiment rules</a>).</p>
 
         <footer>
           <p><strong>Method.</strong> The map uses <code>all-MiniLM-L6-v2</code> title-and-abstract embeddings,
-            24 seeded K-means clusters, and a UMAP projection. Nearby dots have similar text. Cluster labels
-            summarize distinctive title terms. The historical series applies the same phrase patterns to
+            24 seeded K-means clusters, and a UMAP projection. The
+            embedding model truncates the combined title and abstract after 256 word pieces
+            (<a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">model card</a>). Nearby dots have similar
+            text. The 24 clusters give a coarse view, and labels such as “language and diffusion”
+            summarize distinctive title terms from groups that can span several subtopics.
+            The historical series applies the same phrase patterns to
             Main Track program records with abstracts in each year. The program snapshots and official acceptance
             totals use different counting rules.</p>
           <p><a href="https://neurips.cc/static/virtual/data/neurips-2026-orals-posters.json">2026 program feed</a> ·

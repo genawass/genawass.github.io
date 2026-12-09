@@ -1,0 +1,59 @@
+panel,label,count
+Title pattern,has a colon,5281
+Title pattern,uses 'via',1090
+Title pattern,'Towards…',71
+Title pattern,is a question (?),141
+Title pattern,'…all you need',9
+Opening word,Generalizable,1
+Opening word,Self,1
+Opening word,Exploring,8
+Opening word,Unified,8
+Opening word,Deep,12
+Opening word,Scalable,12
+Opening word,Revisiting,18
+Opening word,Bridging,18
+Opening word,Understanding,32
+Opening word,Robust,32
+Opening word,Adaptive,33
+Opening word,Rethinking,53
+Opening word,Towards,55
+Opening word,Efficient,57
+Opening word,Beyond,129
+Opening word,Learning,163
+Acronym,RLVR,21
+Acronym,PDE,22
+Acronym,EEG,28
+Acronym,VLM,28
+Acronym,VLMs,29
+Acronym,SGD,30
+Acronym,MLLMs,36
+Acronym,VLA,40
+Acronym,LoRA,47
+Acronym,KV,57
+Acronym,RL,105
+Acronym,AI,193
+Acronym,LLMs,255
+Acronym,LLM,507
+Title length (words),1,2
+Title length (words),2,1
+Title length (words),3,64
+Title length (words),4,113
+Title length (words),5,200
+Title length (words),6,392
+Title length (words),7,595
+Title length (words),8,902
+Title length (words),9,1252
+Title length (words),10,1407
+Title length (words),11,1378
+Title length (words),12,1075
+Title length (words),13,754
+Title length (words),14,451
+Title length (words),15,250
+Title length (words),16,136
+Title length (words),17,67
+Title length (words),18,40
+Title length (words),19,15
+Title length (words),20,5
+Title length (words),21,6
+Title length (words),24,2
+Title length (words),27,1

@@ -1,0 +1,25 @@
+cluster,papers_with_repository,papers,percent
+"multimodal, visual",110,591,18.612521150592215
+"language, diffusion",108,584,18.493150684931507
+"reinforcement learning, policy",100,577,17.33102253032929
+"transformers, continual",85,504,16.865079365079364
+"splatting, reconstruction",38,449,8.46325167037862
+"detection, segmentation",117,430,27.209302325581394
+"action, vla",48,398,12.06030150753769
+"lower, bounds",39,392,9.948979591836734
+"causal, conformal prediction",77,389,19.794344473007712
+"evaluation, clinical",70,388,18.04123711340206
+"bandits, regret",17,387,4.392764857881137
+"reasoning, distillation",80,382,20.94240837696335
+"matching, diffusion",72,372,19.35483870967742
+"efficient, quantization",99,367,26.975476839237057
+"agent, agents",76,344,22.093023255813954
+"attacks, backdoor",58,313,18.53035143769968
+"agents, agent",67,312,21.474358974358974
+"image, diffusion",53,311,17.041800643086816
+"video, motion",32,305,10.491803278688524
+"neural, physics",66,300,22.0
+"graph, graphs",63,271,23.247232472324722
+"time series, forecasting",81,264,30.681818181818183
+"protein, molecular",64,252,25.396825396825395
+"eeg, spiking",54,226,23.893805309734514
