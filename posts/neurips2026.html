@@ -64,6 +64,8 @@
         <nav class="atlas-jumps" aria-label="Explore the NeurIPS program">
           <a href="#where">Where was the research done?</a>
           <a href="#country-topics">Do different places work on different things?</a>
+          <a href="#authorship">Who wrote the papers?</a>
+          <a href="#reviewing">What happened in peer review?</a>
         </nav>
 
         <h2>One dot per paper</h2>
@@ -189,10 +191,49 @@
             <a href="neurips2026/charts/07_naming.html">Open naming chart</a>.</figcaption>
         </figure>
 
-        <h2>And the people</h2>
-        <p>The snapshot contains 34,365 distinct author-name strings. The median paper lists five authors and
-          the mean is 5.47. The largest author list has 337 names. Name strings give a useful count of the
-          bylines in the program, with spelling variants and shared names left as recorded.</p>
+        <h2 id="authorship">Who wrote the papers?</h2>
+        <p>The 2026 program lists 34,365 distinct author-name strings. The median paper lists five authors.
+          That typical byline hides two striking changes at opposite ends of the distribution.</p>
+
+        <h3>Solo papers became more common in the Main Track</h3>
+        <p>I counted <strong>243 solo papers out of 7,892</strong> in 2026 (3.08%), up from 57 out of
+          5,364 in 2025 (1.06%) and 42 out of 4,035 in 2024 (1.04%). The share rose in all 11 top-level
+          topic buckets, including papers without a topic label. If each topic had kept its 2025 solo
+          rate, the 2026 mix would yield about 80 solo papers. Deep Learning alone went from eight
+          to 54.</p>
+        <p>The program chairs separately observed a shift toward one- and two-author submissions. These
+          figures describe team size, and the data leave the reason for the shift open.
+          <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">Main Track chair report</a></p>
+
+        <figure style="--chart-height: 675px">
+          <iframe loading="lazy" src="neurips2026/charts/10_authorship.html"
+                  title="Solo Main Track papers and the largest datasets and evaluation teams, 2024 to 2026"></iframe>
+          <figcaption>Top chart shows the share of Main Track papers with one author. Bottom chart shows
+            the largest byline in the datasets and evaluation track each year.
+            <a href="neurips2026/charts/10_authorship.html">Open the authorship charts</a>.</figcaption>
+        </figure>
+
+        <h3>The biggest teams built benchmarks</h3>
+        <p>Evaluations &amp; Datasets had the three largest teams in the 2026 program.
+          <em>Global PIQA</em> lists <strong>337 authors</strong>, <em>Agents’ Last Exam</em> lists
+          <strong>262</strong>, and <em>Harbor Adapters and Harbor-Index</em> lists <strong>121</strong>.
+          Together, those three papers account for 720 of the track’s 8,287 byline positions, or 8.7%.
+          The largest bylines in the earlier datasets tracks were 76 in 2024 and 95 in 2025.
+          <a href="https://neurips.cc/virtual/2026/poster/139393">Global PIQA</a> ·
+          <a href="https://neurips.cc/virtual/2026/poster/139517">Agents’ Last Exam</a> ·
+          <a href="https://neurips.cc/virtual/2026/poster/138914">Harbor Adapters and Harbor-Index</a></p>
+        <p>Teams of at least 20 appeared on 42 of 970 Evaluations &amp; Datasets papers (4.33%)
+          and 17 of 7,892 Main Track papers (0.22%). An author who appears on several papers contributes
+          one byline position to each.</p>
+
+        <h2 id="reviewing">An AI-related outlier in peer review</h2>
+        <p>The Main Track chairs reported that unauthorized AI use by reviewers and area chairs was
+          linked to <strong>550 desk rejections</strong> under the handbook rules. They said 185 of those
+          submissions would otherwise have been accepted. That count comes from enforcement of the
+          reviewing rules. The accepted-paper records used in this atlas do not report how often authors
+          used AI in their own work.
+          <a href="https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/">Main Track chair report</a> ·
+          <a href="https://neurips.cc/Conferences/2026/ai-reviewing-experiment">Reviewing experiment and rules</a></p>
 
         <footer>
           <p><strong>Method.</strong> The map uses <code>all-MiniLM-L6-v2</code> title-and-abstract embeddings,
